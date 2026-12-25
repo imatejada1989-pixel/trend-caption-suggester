@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend Caption Suggester: sample run</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2328; margin: 0; background: #ffffff; line-height: 1.5; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { font-size: 28px; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 32px 0 12px; border-bottom: 1px solid #d0d7de; padding-bottom: 6px; }
+h3 { font-size: 16px; margin: 0 0 6px; }
+.note { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 10px 14px; }
+.muted { color: #57606a; font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+.story { border: 1px solid #d0d7de; border-radius: 6px; padding: 14px 16px; margin: 0 0 16px; }
+.caption { white-space: pre-line; }
+ul { margin: 6px 0; padding-left: 20px; }
+a { color: #0969da; }
+</style>
+</head>
+<body>
+<main>
+<h1>Trend Caption Suggester</h1>
+<p>Static record of one offline run: sample trends in, suggested captions out. The page does not run the tool.</p>
+<p class="note"><b>Sample data.</b> Every trend, creator name, channel name, link and caption on this page is fictional sample data. Nothing was posted or scheduled.</p>
+<p class="muted">Source code: <a href="https://github.com/imatejada1989-pixel/trend-caption-suggester">github.com/imatejada1989-pixel/trend-caption-suggester</a></p>
+<h2>Input: sample trends</h2>
+<table>
+<tr><th>Source file</th><th>Trend text</th></tr>
+<tr><td>fixtures/tiktok.json</td><td>Nova Plays was not ready for this GTA 6 crash in Vice City</td></tr>
+<tr><td>fixtures/tiktok.json</td><td>giveaway comment AI for my GTA 6 course free download</td></tr>
+<tr><td>fixtures/tiktok.json</td><td>Old GTA 6 leak from last month still circulating</td></tr>
+<tr><td>fixtures/x.json</td><td>Nova Plays was not ready for this GTA 6 crash in Vice City wow</td></tr>
+<tr><td>fixtures/x.json</td><td>Pixel Pilot vs the open world, he will not stop exploring Leonida</td></tr>
+<tr><td>fixtures/x.json</td><td>repost of the nova crash clip</td></tr>
+<tr><td>fixtures/youtube.json</td><td>Don&#x27;t look away from Retro Riley in GTA 6</td></tr>
+<tr><td>fixtures/youtube.json</td><td>Replay this Combo Casey getaway chase in GTA 6</td></tr>
+<tr><td>fixtures/reddit.json</td><td>Arcade Ari reaction to the Vice City crash is unfiltered</td></tr>
+<tr><td>fixtures/reddit.json</td><td>Already shown in yesterday&#x27;s scroll</td></tr>
+<tr><td>fixtures/hn.json</td><td>Show HN: a GTA 6 map explorer that is not a clip</td></tr>
+</table>
+<h2>Filtering and ranking</h2>
+<p>Topic: GTA 6. Window: 24h. Merged posts kept: 7. Clip picks: 5. Dropped: 1 older than the window, 2 duplicates, 1 already seen, 1 engagement bait. Intel only (not a clip pick): 1.</p>
+<h2>Output: suggested captions</h2>
+<div class="story">
+<h3>Story 1: Nova Plays (ready for review)</h3>
+<p>Nova Plays was not ready for this GTA 6 crash in Vice City</p>
+<p class="muted">Source: tiktok, score 98</p>
+<table>
+<tr><th>Channel</th><th>Platform</th><th>Series</th><th>Suggested caption</th><th>Title</th><th>Guard</th></tr>
+<tr><td>channel_a</td><td>instagram</td><td>Stay or Crash</td><td class="caption">Nova Plays: would you stay or leave?
+Stay or leave — what would you do?
+#GTA6 #GTAVI #Reels #GTA6Clips #ViceCity #Leonida #PS5 #CreatorMoments</td><td></td><td>pass</td></tr>
+<tr><td>channel_b</td><td>tiktok</td><td>Stay or Crash</td><td class="caption">Nova Plays, would you stay or leave?
+What would you do in that moment?
+#GTA6 #fyp #GTA6Clips #ViceCity</td><td></td><td>pass</td></tr>
+<tr><td>channel_c</td><td>youtube</td><td>Stay or Crash</td><td class="caption">Nova Plays: would you stay or leave?
+Would you stay, or walk away?
+#GTA6 #Shorts #PS5 #GTA6Clips #ViceCity</td><td>Nova Plays: would you stay or leave? | GTA 6</td><td>pass</td></tr>
+<tr><td>channel_d</td><td>youtube</td><td>Wait for the Face</td><td class="caption">Don&#x27;t look away from Nova Plays.
+Watch the face at the end, then tell me if you saw it coming.
+#GTA6 #Shorts #GTA6Reactions #CreatorClips #ViceCity #PS5</td><td>Don&#x27;t look away from Nova Plays | GTA 6</td><td>pass</td></tr>
+<tr><td>channel_e</td><td>instagram</td><td>Scene Cuts</td><td class="caption">Scene cut: Nova Plays in Vice City
+Would you send this to a friend, or keep it?
+#GTA6 #GTAVI #Reels #SceneClips #Leonida #ViceCityVibes #ClipArchive #GrandTheftAuto6</td><td></td><td>pass</td></tr>
+<tr><td>channel_f</td><td>tiktok</td><td>Scene Cuts</td><td class="caption">Scene cut: Nova Plays in Vice City
+Would you send this to a friend, or keep it?
+#GTA6 #SceneClips #ViceCity #Leonida</td><td></td><td>pass</td></tr>
+</table>
+</div>
+<div class="story">
+<h3>Story 2: Arcade Ari (ready for review)</h3>
+<p>Arcade Ari reaction to the Vice City crash is unfiltered</p>
+<p class="muted">Source: reddit, score 73</p>
+<table>
+<tr><th>Channel</th><th>Platform</th><th>Series</th><th>Suggested caption</th><th>Title</th><th>Guard</th></tr>
+<tr><td>channel_a</td><td>instagram</td><td>Stay or Crash</td><td class="caption">Arcade Ari: would you stay or leave?
+Stay or leave — what would you do?
+#GTA6 #GTAVI #Reels #GTA6Clips #ViceCity #Leonida #PS5 #CreatorMoments</td><td></td><td>pass</td></tr>
+<tr><td>channel_b</td><td>tiktok</td><td>Stay or Crash</td><td class="caption">Arcade Ari, would you stay or leave?
+What would you do in that moment?
+#GTA6 #fyp #GTA6Clips #ViceCity</td><td></td><td>pass</td></tr>
+<tr><td>channel_c</td><td>youtube</td><td>Stay or Crash</td><td class="caption">Arcade Ari: would you stay or leave?
+Would you stay, or walk away?
+#GTA6 #Shorts #PS5 #GTA6Clips #ViceCity</td><td>Arcade Ari: would you stay or leave? | GTA 6</td><td>pass</td></tr>
+<tr><td>channel_d</td><td>youtube</td><td>Wait for the Face</td><td class="caption">Don&#x27;t look away from Arcade Ari.
+Watch the face at the end, then tell me if you saw it coming.
+#GTA6 #Shorts #GTA6Reactions #CreatorClips #ViceCity #PS5</td><td>Don&#x27;t look away from Arcade Ari | GTA 6</td><td>pass</td></tr>
+<tr><td>channel_e</td><td>instagram</td><td>Scene Cuts</td><td class="caption">Scene cut: Arcade Ari in Vice City
+Would you send this to a friend, or keep it?
+#GTA6 #GTAVI #Reels #SceneClips #Leonida #ViceCityVibes #ClipArchive #GrandTheftAuto6</td><td></td><td>pass</td></tr>
+<tr><td>channel_f</td><td>tiktok</td><td>Scene Cuts</td><td class="caption">Scene cut: Arcade Ari in Vice City
+Would you send this to a friend, or keep it?
+#GTA6 #SceneClips #ViceCity #Leonida</td><td></td><td>pass</td></tr>
+</table>
+</div>
+<div class="story">
+<h3>Story 3: Retro Riley (ready for review)</h3>
+<p>Don&#x27;t look away from Retro Riley in GTA 6</p>
+<p class="muted">Source: youtube, score 72</p>
+<table>
+<tr><th>Channel</th><th>Platform</th><th>Series</th><th>Suggested caption</th><th>Title</th><th>Guard</th></tr>
+<tr><td>channel_a</td><td>instagram</td><td>Stay or Crash</td><td class="caption">Retro Riley: would you stay or leave?
+Stay or leave — what would you do?
+#GTA6 #GTAVI #Reels #GTA6Clips #ViceCity #Leonida #PS5 #CreatorMoments</td><td></td><td>pass</td></tr>
+<tr><td>channel_b</td><td>tiktok</td><td>Stay or Crash</td><td class="caption">Retro Riley, would you stay or leave?
+What would you do in that moment?
+#GTA6 #fyp #GTA6Clips #ViceCity</td><td></td><td>pass</td></tr>
+<tr><td>channel_c</td><td>youtube</td><td>Stay or Crash</td><td class="caption">Retro Riley: would you stay or leave?
+Would you stay, or walk away?
+#GTA6 #Shorts #PS5 #GTA6Clips #ViceCity</td><td>Retro Riley: would you stay or leave? | GTA 6</td><td>pass</td></tr>
+<tr><td>channel_d</td><td>youtube</td><td>Wait for the Face</td><td class="caption">Don&#x27;t look away from Retro Riley.
+Watch the face at the end, then tell me if you saw it coming.
+#GTA6 #Shorts #GTA6Reactions #CreatorClips #ViceCity #PS5</td><td>Don&#x27;t look away from Retro Riley | GTA 6</td><td>pass</td></tr>
+<tr><td>channel_e</td><td>instagram</td><td>Scene Cuts</td><td class="caption">Scene cut: Retro Riley in Vice City
+Would you send this to a friend, or keep it?
+#GTA6 #GTAVI #Reels #SceneClips #Leonida #ViceCityVibes #ClipArchive #GrandTheftAuto6</td><td></td><td>pass</td></tr>
+<tr><td>channel_f</td><td>tiktok</td><td>Scene Cuts</td><td class="caption">Scene cut: Retro Riley in Vice City
+Would you send this to a friend, or keep it?
+#GTA6 #SceneClips #ViceCity #Leonida</td><td></td><td>pass</td></tr>
+</table>
+</div>
+<div class="story">
+<h3>Story 4: Pixel Pilot (ready for review)</h3>
+<p>Pixel Pilot vs the open world, he will not stop exploring Leonida</p>
+<p class="muted">Source: x, score 69</p>
+<table>
+<tr><th>Channel</th><th>Platform</th><th>Series</th><th>Suggested caption</th><th>Title</th><th>Guard</th></tr>
+<tr><td>channel_a</td><td>instagram</td><td>Open-World Test</td><td class="caption">Pixel Pilot vs the open world.
+Would you keep exploring, or turn back?
+#GTA6 #GTAVI #Reels #GTA6Clips #ViceCity #Leonida #PS5 #CreatorMoments</td><td></td><td>pass</td></tr>
+<tr><td>channel_b</td><td>tiktok</td><td>Open-World Test</td><td class="caption">Pixel Pilot vs the open world
+Would you keep exploring, or turn back?
+#GTA6 #fyp #GTA6Clips #ViceCity</td><td></td><td>pass</td></tr>
+<tr><td>channel_c</td><td>youtube</td><td>Open-World Test</td><td class="caption">Pixel Pilot vs the open world.
+Would you stay, or walk away?
+#GTA6 #Shorts #PS5 #GTA6Clips #ViceCity</td><td>Pixel Pilot vs the open world | GTA 6</td><td>pass</td></tr>
+<tr><td>channel_d</td><td>youtube</td><td>Wait for the Face</td><td class="caption">Don&#x27;t look away from Pixel Pilot.
+Watch the face at the end, then tell me if you saw it coming.
+#GTA6 #Shorts #GTA6Reactions #CreatorClips #ViceCity #PS5</td><td>Don&#x27;t look away from Pixel Pilot | GTA 6</td><td>pass</td></tr>
+<tr><td>channel_e</td><td>instagram</td><td>Scene Cuts</td><td class="caption">Scene cut: Pixel Pilot in Vice City
+Would you send this to a friend, or keep it?
+#GTA6 #GTAVI #Reels #SceneClips #Leonida #ViceCityVibes #ClipArchive #GrandTheftAuto6</td><td></td><td>pass</td></tr>
+<tr><td>channel_f</td><td>tiktok</td><td>Scene Cuts</td><td class="caption">Scene cut: Pixel Pilot in Vice City
+Would you send this to a friend, or keep it?
+#GTA6 #SceneClips #ViceCity #Leonida</td><td></td><td>pass</td></tr>
+</table>
+</div>
+<div class="story">
+<h3>Story 5: Combo Casey (ready for review)</h3>
+<p>Replay this Combo Casey getaway chase in GTA 6</p>
+<p class="muted">Source: youtube, score 50</p>
+<table>
+<tr><th>Channel</th><th>Platform</th><th>Series</th><th>Suggested caption</th><th>Title</th><th>Guard</th></tr>
+<tr><td>channel_a</td><td>instagram</td><td>Stay or Crash</td><td class="caption">Combo Casey: would you stay or leave?
+Stay or leave — what would you do?
+#GTA6 #GTAVI #Reels #GTA6Clips #ViceCity #Leonida #PS5 #CreatorMoments</td><td></td><td>pass</td></tr>
+<tr><td>channel_b</td><td>tiktok</td><td>Stay or Crash</td><td class="caption">Combo Casey, would you stay or leave?
+What would you do in that moment?
+#GTA6 #fyp #GTA6Clips #ViceCity</td><td></td><td>pass</td></tr>
+<tr><td>channel_c</td><td>youtube</td><td>Stay or Crash</td><td class="caption">Combo Casey: would you stay or leave?
+Would you stay, or walk away?
+#GTA6 #Shorts #PS5 #GTA6Clips #ViceCity</td><td>Combo Casey: would you stay or leave? | GTA 6</td><td>pass</td></tr>
+<tr><td>channel_d</td><td>youtube</td><td>Replay This</td><td class="caption">Replay this Combo Casey moment.
+Blink and you miss it — would you rewind?
+#GTA6 #Shorts #GTA6Reactions #CreatorClips #ViceCity #PS5</td><td>Replay this Combo Casey moment | GTA 6</td><td>pass</td></tr>
+<tr><td>channel_e</td><td>instagram</td><td>Scene Cuts</td><td class="caption">Scene cut: Combo Casey in Vice City
+Would you send this to a friend, or keep it?
+#GTA6 #GTAVI #Reels #SceneClips #Leonida #ViceCityVibes #ClipArchive #GrandTheftAuto6</td><td></td><td>pass</td></tr>
+<tr><td>channel_f</td><td>tiktok</td><td>Scene Cuts</td><td class="caption">Scene cut: Combo Casey in Vice City
+Would you send this to a friend, or keep it?
+#GTA6 #SceneClips #ViceCity #Leonida</td><td></td><td>pass</td></tr>
+</table>
+</div>
+<h2>Intel only (not a clip pick)</h2>
+<ul>
+<li>Show HN: a GTA 6 map explorer that is not a clip (hn)</li>
+</ul>
+<h2>Dropped as engagement bait</h2>
+<ul>
+<li>giveaway comment AI for my GTA 6 course free download (tiktok)</li>
+</ul>
+<p class="muted">Held by caption guard: 0. Every suggestion needs human approval.</p>
+</main>
+</body>
+</html>
