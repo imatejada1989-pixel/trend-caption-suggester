@@ -1,0 +1,24 @@
+{
+  "output": {
+    "videos": [
+      {
+        "title": "Don't look away from Retro Riley in GTA 6",
+        "video_id": "rileyface",
+        "publishedTimeText": "3 hours ago",
+        "viewCountText": "110,617 views",
+        "channel": {
+          "name": "sample_channel_three"
+        }
+      },
+      {
+        "title": "Replay this Combo Casey getaway chase in GTA 6",
+        "video_id": "caseychase",
+        "publishedTimeText": "6 hours ago",
+        "viewCountText": "88,000 views",
+        "channel": {
+          "name": "sample_channel_four"
+        }
+      }
+    ]
+  }
+}

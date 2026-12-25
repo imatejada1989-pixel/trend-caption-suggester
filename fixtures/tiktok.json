@@ -1,0 +1,54 @@
+{
+  "output": {
+    "videos": [
+      {
+        "aweme_info": {
+          "desc": "Nova Plays was not ready for this GTA 6 crash in Vice City",
+          "share_url": "https://www.tiktok.com/@clips/video/1001",
+          "author": {
+            "unique_id": "sample_clips_one"
+          },
+          "create_time": 1798204123,
+          "statistics": {
+            "play_count": 1200000,
+            "digg_count": 80000,
+            "comment_count": 1200,
+            "share_count": 4000
+          }
+        }
+      },
+      {
+        "aweme_info": {
+          "desc": "giveaway comment AI for my GTA 6 course free download",
+          "share_url": "https://www.tiktok.com/@spam/video/1002",
+          "author": {
+            "unique_id": "spammy"
+          },
+          "create_time": 1798196923,
+          "statistics": {
+            "play_count": 500,
+            "digg_count": 12,
+            "comment_count": 3,
+            "share_count": 0
+          }
+        }
+      },
+      {
+        "aweme_info": {
+          "desc": "Old GTA 6 leak from last month still circulating",
+          "share_url": "https://www.tiktok.com/@old/video/999",
+          "author": {
+            "unique_id": "oldaccount"
+          },
+          "create_time": 1797347323,
+          "statistics": {
+            "play_count": 9000000,
+            "digg_count": 400000,
+            "comment_count": 20000,
+            "share_count": 50000
+          }
+        }
+      }
+    ]
+  }
+}
