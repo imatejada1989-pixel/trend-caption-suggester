@@ -1,0 +1,22 @@
+test_forbidden_stages_unreachable (test_flow_model.FlowInvariants.test_forbidden_stages_unreachable) ... ok
+test_human_review_is_the_only_exit_after_write (test_flow_model.FlowInvariants.test_human_review_is_the_only_exit_after_write) ... ok
+test_live_request_never_scans (test_flow_model.FlowInvariants.test_live_request_never_scans) ... ok
+test_no_edge_to_publish (test_flow_model.FlowInvariants.test_no_edge_to_publish) ... ok
+test_captions_pass_guard_and_shape (test_integration.CaptionsAndGuard.test_captions_pass_guard_and_shape) ... ok
+test_clip_number_is_blocked (test_integration.CaptionsAndGuard.test_clip_number_is_blocked) ... ok
+test_creator_from_text (test_integration.CaptionsAndGuard.test_creator_from_text) ... ok
+test_judge_drops_bait_and_keeps_hn_as_intel (test_integration.CaptionsAndGuard.test_judge_drops_bait_and_keeps_hn_as_intel) ... ok
+test_series_mapping (test_integration.CaptionsAndGuard.test_series_mapping) ... ok
+test_dry_run_writes_only_suggestion_files (test_integration.DryRunAndRefusals.test_dry_run_writes_only_suggestion_files) ... ok
+test_live_flag_exits (test_integration.DryRunAndRefusals.test_live_flag_exits) ... ok
+test_drops_old_duplicates_and_seen (test_integration.MergeFixture.test_drops_old_duplicates_and_seen) ... ok
+test_bundled_merge_script_selftest_passes (test_integration.MergeSelftest.test_bundled_merge_script_selftest_passes) ... ok
+test_integration_modules_have_no_forbidden_calls (test_integration.SideEffectLint.test_integration_modules_have_no_forbidden_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.050s
+
+OK
+wrote <temp dir>/suggestions.json
+wrote <temp dir>/suggestions.md
+5 suggestions, 0 caption_guard holds, nothing published

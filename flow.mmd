@@ -1,0 +1,23 @@
+stateDiagram-v2
+    [*] --> Idle
+
+    Idle --> StoppedNoCreds: live scan requested\n(no sign-up, no network)
+    Idle --> IngestLocal: local trend JSON only
+
+    IngestLocal --> DedupeRank: parse provider-shaped rows
+    DedupeRank --> Suggest: drop old, duplicates, seen\nrank by engagement, reach, freshness
+    DedupeRank --> WriteFile: nothing left in the window
+
+    Suggest --> CaptionGuard: per-channel series,\ncaption and hashtag variants
+    CaptionGuard --> WriteFile: pass or hold in blocked list\n(caption_guard, no secrets)
+
+    WriteFile --> HumanReview: suggestions.json and .md only
+    HumanReview --> Done: wait for a person to review
+    StoppedNoCreds --> [*]
+    Done --> [*]
+
+    note right of HumanReview
+      No transition to Publish,
+      Schedule, Delete, or
+      scheduling-tool write.
+    end note
